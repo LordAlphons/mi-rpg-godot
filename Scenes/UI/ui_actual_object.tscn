@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://cf7vn58lul6qw"]
+
+[ext_resource type="Texture2D" uid="uid://dqvs178k4arao" path="res://Resources/UI/Inventory_Slot_1.png" id="1_1parc"]
+[ext_resource type="Texture2D" uid="uid://bt33x7luoy3he" path="res://Resources/UI/16x16-RPG-pack_0061_62-dynamite.png" id="2_jvmi6"]
+
+[node name="UIActualObject" type="Panel"]
+self_modulate = Color(1, 1, 1, 0)
+offset_right = 20.0
+offset_bottom = 21.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(10, 10)
+scale = Vector2(0.28, 0.298)
+texture = ExtResource("1_1parc")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(10, 10)
+scale = Vector2(0.803571, 0.671875)
+texture = ExtResource("2_jvmi6")

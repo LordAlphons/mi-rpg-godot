@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3 uid="uid://chx1hfkay2050"]
+
+[ext_resource type="PackedScene" uid="uid://16juagq6cs3p" path="res://Scenes/player/player.tscn" id="1_4fv86"]
+[ext_resource type="PackedScene" uid="uid://ptygu7jqgh26" path="res://Scenes/tilemap/house_principio.tscn" id="1_prq1n"]
+[ext_resource type="PackedScene" uid="uid://b6agf8xgws67v" path="res://Scenes/UI/ui_general_group.tscn" id="3_expmu"]
+[ext_resource type="PackedScene" uid="uid://cfyli6un1g5l6" path="res://Scenes/Items/recolectable_item.tscn" id="4_rt7qh"]
+
+[node name="HousePlayer" type="Node2D"]
+
+[node name="house_principio" parent="." instance=ExtResource("1_prq1n")]
+
+[node name="player" parent="." instance=ExtResource("1_4fv86")]
+position = Vector2(137, 123)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UIGeneralGroup" parent="CanvasLayer" instance=ExtResource("3_expmu")]
+
+[node name="RecolectableItem" parent="." instance=ExtResource("4_rt7qh")]
+position = Vector2(69, 96)
+scale = Vector2(0.5, 0.5)
+idItem = 2
+value = 5
+
+[node name="RecolectableItem5" parent="." instance=ExtResource("4_rt7qh")]
+position = Vector2(161, 99)
+scale = Vector2(0.5, 0.5)
+idItem = 5
+value = 10
+
+[node name="RecolectableItem3" parent="." instance=ExtResource("4_rt7qh")]
+position = Vector2(112, 99)
+scale = Vector2(0.5, 0.5)
+idItem = 4
+
+[node name="RecolectableItem4" parent="." instance=ExtResource("4_rt7qh")]
+position = Vector2(123, 65)
+scale = Vector2(0.5, 0.5)
+idItem = 3
+
+[node name="RecolectableItem2" parent="." instance=ExtResource("4_rt7qh")]
+position = Vector2(69, 135)
+scale = Vector2(0.5, 0.5)
+idItem = 1

@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://b6agf8xgws67v"]
+
+[ext_resource type="Script" uid="uid://cpwhvjbx5dwfl" path="res://Scripts/UI/uiController.gd" id="1_0uw24"]
+[ext_resource type="PackedScene" uid="uid://cf7vn58lul6qw" path="res://Scenes/UI/ui_actual_object.tscn" id="1_7g3q6"]
+[ext_resource type="PackedScene" uid="uid://baj5urhisxm7y" path="res://Scenes/UI/ui_health_container.tscn" id="2_0uw24"]
+[ext_resource type="PackedScene" uid="uid://cl6g3aq65qxqs" path="res://Scenes/UI/ui_manabar.tscn" id="3_r60ow"]
+[ext_resource type="PackedScene" uid="uid://b62fhgsykj3us" path="res://Scenes/UI/ui_stats.tscn" id="4_6cq3c"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0uw24")
+
+[node name="UIActualObject" parent="." instance=ExtResource("1_7g3q6")]
+layout_mode = 0
+offset_left = 233.0
+offset_top = 31.0
+offset_right = 253.0
+offset_bottom = 51.0
+
+[node name="UIHealthContainer" parent="." instance=ExtResource("2_0uw24")]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 14.0
+offset_bottom = 14.0
+
+[node name="UIManaBar" parent="." instance=ExtResource("3_r60ow")]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 24.0
+offset_right = 49.0
+offset_bottom = 33.0
+
+[node name="UIStats" parent="." instance=ExtResource("4_6cq3c")]
+layout_mode = 0
+offset_left = 193.0
+offset_top = 5.0
+offset_right = 251.0
+offset_bottom = 21.0

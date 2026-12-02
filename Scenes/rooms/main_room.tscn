@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://ceu56s7khgx6w"]
+
+[ext_resource type="Script" uid="uid://7jeru3cshl1u" path="res://Scripts/Other/dialogoInicio.gd" id="1_engrp"]
+[ext_resource type="PackedScene" uid="uid://bu1v7h0y8girq" path="res://Scenes/Importants/data_controller.tscn" id="1_iocad"]
+[ext_resource type="PackedScene" uid="uid://chx1hfkay2050" path="res://Scenes/rooms/scene.tscn" id="2_engrp"]
+
+[node name="MainRoom" type="Node2D"]
+script = ExtResource("1_engrp")
+
+[node name="DataController" parent="." instance=ExtResource("1_iocad")]
+
+[node name="HousePlayer" parent="." instance=ExtResource("2_engrp")]
+position = Vector2(39, 21)

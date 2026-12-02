@@ -1,0 +1,16 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+*.import
+export_presets.cfg
+
+# Sistema
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.env
+
+# Archivos temporales
+*.tmp
+*.TMP

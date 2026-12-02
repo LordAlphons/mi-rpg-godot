@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bu1v7h0y8girq"]
+
+[ext_resource type="Script" uid="uid://f3pejlh2yixv" path="res://Scripts/Importants/dataController.gd" id="1_fd3ak"]
+
+[node name="DataController" type="Node2D"]
+script = ExtResource("1_fd3ak")

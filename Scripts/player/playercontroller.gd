@@ -1,0 +1,131 @@
+extends CharacterBody2D
+
+@export var speed: int = 75
+@export var typeDamage = 2
+
+@onready var animation = $AnimationPlayer
+@onready var sprite = $Sprite2D
+@onready var marker = $Marker2D
+@onready var actionArea = $Marker2D/Area2D
+@onready var hitboxDamage = $HitboxDamage
+@onready var animationTree = $AnimationTree
+
+var moveDirection = Vector2.ZERO
+var nearestActionable: ActionArea
+var direccionHitDamage = "DOWN"
+var hitboxDamageScript: PlayerHitboxDamage = PlayerHitboxDamage.new()
+
+# NUEVO: Guardar última dirección válida
+var lastMoveDirection: Vector2 = Vector2.DOWN  # Empezar mirando abajo por defecto
+var lastDireccionHitDamage: String = "DOWN"
+
+var is_attacking: bool = false
+var attack_timer: float = 0.0
+
+func _ready():
+	animationTree.active = true
+
+func validateInput():
+	moveDirection = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	velocity = moveDirection * speed
+
+func animateMovement():
+	# SIEMPRE usar la última dirección válida para los blend positions
+	# Si nos movemos, actualizar la última dirección
+	if velocity.length() > 0:
+		lastMoveDirection = moveDirection
+		update_direction()  # Actualizar dirección del hitbox solo cuando caminamos
+	
+	# Usar lastMoveDirection para las animaciones (nunca (0,0))
+	animationTree["parameters/idle/blend_position"] = lastMoveDirection
+	animationTree["parameters/walk/blend_position"] = lastMoveDirection
+	animationTree["parameters/attack/blend_position"] = lastMoveDirection
+	
+	# Solo cambiar entre idle/walk si NO estamos atacando
+	if not is_attacking:
+		if velocity.length() == 0:
+			animationTree["parameters/conditions/Idleling"] = true
+			animationTree["parameters/conditions/Walking"] = false
+		else:
+			animationTree["parameters/conditions/Idleling"] = false
+			animationTree["parameters/conditions/Walking"] = true
+
+func update_direction():
+	# Actualizar dirección del hitbox basado en el movimiento ACTUAL
+	if abs(velocity.x) > abs(velocity.y):
+		if velocity.x < 0:
+			lastDireccionHitDamage = "LEFT"
+			marker.rotation = deg_to_rad(-90)
+			hitboxDamage.rotation = deg_to_rad(-90)
+		else:
+			lastDireccionHitDamage = "RIGHT"
+			marker.rotation = deg_to_rad(90)
+			hitboxDamage.rotation = deg_to_rad(90)
+	else:
+		if velocity.y < 0:
+			lastDireccionHitDamage = "UP"
+			marker.rotation = deg_to_rad(0)
+			hitboxDamage.rotation = deg_to_rad(0)
+		else:
+			lastDireccionHitDamage = "DOWN"
+			marker.rotation = deg_to_rad(180)
+			hitboxDamage.rotation = deg_to_rad(180)
+
+func _physics_process(delta):
+	validateInput()
+	
+	# Manejar timer de ataque
+	if is_attacking:
+		attack_timer -= delta
+		if attack_timer <= 0:
+			is_attacking = false
+			animationTree["parameters/conditions/Attacking"] = false
+	
+	animateMovement()
+	move_and_slide()
+	check_actionables()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_select") and not is_attacking:
+		start_attack()
+	
+	if event.is_action_pressed("ui_accept") and nearestActionable != null:
+		if is_instance_valid(nearestActionable):
+			nearestActionable.emit_signal("actionated")
+
+func start_attack():
+	is_attacking = true
+	attack_timer = 0.30
+	
+	# Usar la última dirección conocida para el ataque
+	direccionHitDamage = lastDireccionHitDamage
+	
+	animationTree["parameters/conditions/Attacking"] = true
+	animationTree["parameters/conditions/Idleling"] = false
+	animationTree["parameters/conditions/Walking"] = false
+	
+	await get_tree().create_timer(0.1).timeout
+	if is_attacking:
+		create_hitbox()
+
+func create_hitbox():
+	# Usar lastDireccionHitDamage para asegurar dirección correcta
+	hitboxDamageScript.setup(self.get_parent(), marker, lastDireccionHitDamage, typeDamage)
+	hitboxDamageScript.createDamage()
+
+func check_actionables() -> void:
+	var areas: Array[Area2D] = actionArea.get_overlapping_areas()
+	var shortDistance: float = INF
+	var nextActionable: ActionArea = null
+	for area in areas:
+		var distance: float = area.global_position.distance_to(global_position)
+		if distance < shortDistance:
+			shortDistance = distance
+			nextActionable = area
+			
+	if nextActionable != null:
+		if nextActionable != nearestActionable or not is_instance_valid(nextActionable):
+			nearestActionable = nextActionable
+			print(nearestActionable)
+	else:
+		nearestActionable = null
