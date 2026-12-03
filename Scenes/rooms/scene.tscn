@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://chx1hfkay2050"]
 
 [ext_resource type="PackedScene" uid="uid://16juagq6cs3p" path="res://Scenes/player/player.tscn" id="1_4fv86"]
-[ext_resource type="PackedScene" uid="uid://ptygu7jqgh26" path="res://Scenes/tilemap/house_principio.tscn" id="1_prq1n"]
+[ext_resource type="PackedScene" uid="uid://bgr3kndeirfr8" path="res://Scenes/tilemap/house_principio.tscn" id="1_prq1n"]
 [ext_resource type="PackedScene" uid="uid://b6agf8xgws67v" path="res://Scenes/UI/ui_general_group.tscn" id="3_expmu"]
 [ext_resource type="PackedScene" uid="uid://cfyli6un1g5l6" path="res://Scenes/Items/recolectable_item.tscn" id="4_rt7qh"]
 
