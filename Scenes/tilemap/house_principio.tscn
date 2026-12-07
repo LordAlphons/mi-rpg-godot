@@ -285,3 +285,4 @@ tile_set = SubResource("TileSet_vi71o")
 
 [node name="Node2D" parent="." instance=ExtResource("3_bnn8y")]
 position = Vector2(184, 23)
+chest_id = "house_principio_chest_01"

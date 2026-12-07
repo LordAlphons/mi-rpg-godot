@@ -1,4 +1,4 @@
-extends Node2D
+extends Area2D
 
 @export var idItem: int = 0
 @export var value: int = 0
@@ -19,10 +19,12 @@ func _ready() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.name != "player":
+	if not body.is_in_group("player"):
 		return
 
-	var player_data: PlayerData = GameSession.get_player(0)
+	var player_input := body.get_node_or_null("PlayerInput") as PlayerInput
+	var player_index: int = player_input.player_index if player_input != null else 0
+	var player_data: PlayerData = GameSession.get_player(player_index)
 	var amount: int = value if value > 0 else 1
 
 	match idItem:

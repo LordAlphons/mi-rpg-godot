@@ -36,6 +36,35 @@ const ACTION_CAPTURE_GF: StringName = &"capture_gf"
 
 func _ready() -> void:
 	set_process_unhandled_input(true)
+	_connect_dialogue_signals()
+
+
+func _connect_dialogue_signals() -> void:
+	var dialogue_manager := get_node_or_null("/root/DialogueManager")
+	if dialogue_manager == null:
+		return
+
+	if not dialogue_manager.is_connected("dialogue_started", _on_dialogue_started):
+		dialogue_manager.connect("dialogue_started", _on_dialogue_started)
+	if not dialogue_manager.is_connected("dialogue_ended", _on_dialogue_ended):
+		dialogue_manager.connect("dialogue_ended", _on_dialogue_ended)
+
+
+func _on_dialogue_started(_resource: Resource) -> void:
+	_set_group_input_enabled(false)
+
+
+func _on_dialogue_ended(_resource: Resource) -> void:
+	# dialogue_ended is always emitted (deferred) when the dialogue finishes.
+	_set_group_input_enabled(true)
+
+
+## Applies the input block to every player in local co-op.
+func _set_group_input_enabled(value: bool) -> void:
+	for player: Node in get_tree().get_nodes_in_group("player"):
+		var input := player.get_node_or_null("PlayerInput") as PlayerInput
+		if input != null:
+			input.enabled = value
 
 
 func _unhandled_input(event: InputEvent) -> void:

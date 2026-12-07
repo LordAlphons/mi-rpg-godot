@@ -24,11 +24,17 @@ var is_attacking: bool = false
 var attack_timer: float = 0.0
 
 func _ready():
+	add_to_group("player")
 	animationTree.active = true
 	playerInput.attack_pressed.connect(_on_attack_pressed)
 	playerInput.interact_pressed.connect(_on_interact_pressed)
 
 func validateInput():
+	if not playerInput.enabled:
+		moveDirection = Vector2.ZERO
+		velocity = Vector2.ZERO
+		return
+
 	moveDirection = playerInput.get_move_vector()
 	velocity = moveDirection * speed
 
@@ -94,7 +100,7 @@ func _on_attack_pressed() -> void:
 
 func _on_interact_pressed() -> void:
 	if nearestActionable != null and is_instance_valid(nearestActionable):
-		nearestActionable.emit_signal("actionated")
+		nearestActionable.actionated.emit(self)
 
 func start_attack():
 	is_attacking = true
@@ -121,10 +127,13 @@ func check_actionables() -> void:
 	var shortDistance: float = INF
 	var nextActionable: ActionArea = null
 	for area in areas:
-		var distance: float = area.global_position.distance_to(global_position)
+		var action_area := area as ActionArea
+		if action_area == null:
+			continue
+		var distance: float = action_area.global_position.distance_to(global_position)
 		if distance < shortDistance:
 			shortDistance = distance
-			nextActionable = area
+			nextActionable = action_area
 			
 	if nextActionable != null:
 		if nextActionable != nearestActionable or not is_instance_valid(nextActionable):
