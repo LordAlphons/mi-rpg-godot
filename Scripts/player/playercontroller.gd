@@ -9,6 +9,7 @@ extends CharacterBody2D
 @onready var actionArea = $Marker2D/Area2D
 @onready var hitboxDamage = $HitboxDamage
 @onready var animationTree = $AnimationTree
+@onready var playerInput: PlayerInput = $PlayerInput
 
 var moveDirection = Vector2.ZERO
 var nearestActionable: ActionArea
@@ -24,9 +25,11 @@ var attack_timer: float = 0.0
 
 func _ready():
 	animationTree.active = true
+	playerInput.attack_pressed.connect(_on_attack_pressed)
+	playerInput.interact_pressed.connect(_on_interact_pressed)
 
 func validateInput():
-	moveDirection = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	moveDirection = playerInput.get_move_vector()
 	velocity = moveDirection * speed
 
 func animateMovement():
@@ -85,13 +88,13 @@ func _physics_process(delta):
 	move_and_slide()
 	check_actionables()
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_select") and not is_attacking:
+func _on_attack_pressed() -> void:
+	if not is_attacking:
 		start_attack()
-	
-	if event.is_action_pressed("ui_accept") and nearestActionable != null:
-		if is_instance_valid(nearestActionable):
-			nearestActionable.emit_signal("actionated")
+
+func _on_interact_pressed() -> void:
+	if nearestActionable != null and is_instance_valid(nearestActionable):
+		nearestActionable.emit_signal("actionated")
 
 func start_attack():
 	is_attacking = true

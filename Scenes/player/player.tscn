@@ -1,7 +1,8 @@
-[gd_scene load_steps=42 format=3 uid="uid://16juagq6cs3p"]
+[gd_scene load_steps=43 format=3 uid="uid://16juagq6cs3p"]
 
 [ext_resource type="Script" uid="uid://bbus8pvs5p7yr" path="res://Scripts/player/playercontroller.gd" id="1_6nuwh"]
 [ext_resource type="Texture2D" uid="uid://d33ut1b6wn284" path="res://Resources/player/edicion1.png" id="2_eo61r"]
+[ext_resource type="Script" uid="uid://c4p7m2x9k1v6n" path="res://Scripts/Core/player_input.gd" id="3_playerinput"]
 
 [sub_resource type="Animation" id="Animation_xqdl5"]
 length = 0.001
@@ -422,3 +423,9 @@ parameters/conditions/Walking = false
 parameters/attack/blend_position = Vector2(0, 0)
 parameters/idle/blend_position = Vector2(0, 0)
 parameters/walk/blend_position = Vector2(0, 0)
+
+[node name="PlayerInput" type="Node" parent="."]
+script = ExtResource("3_playerinput")
+player_index = 0
+device_id = -1
+use_keyboard = true
