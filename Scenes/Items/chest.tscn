@@ -1,7 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://dl12s3i5t42nv"]
+[gd_scene format=3 uid="uid://dl12s3i5t42nv"]
 
 [ext_resource type="Script" uid="uid://dvw1ljdrvx3xt" path="res://Scripts/Items/chest.gd" id="1_bti28"]
-[ext_resource type="Texture2D" uid="uid://74gjjrl3ocd5" path="res://Resources/Items/cofre.png" id="1_qwb25"]
+[ext_resource type="Texture2D" uid="uid://en5doeef4vmd" path="res://Resources/Items/cofre.png" id="1_qwb25"]
 [ext_resource type="PackedScene" uid="uid://cfyli6un1g5l6" path="res://Scenes/Items/recolectable_item.tscn" id="2_7becl"]
 [ext_resource type="PackedScene" uid="uid://4xjkpwvro37v" path="res://Scenes/Importants/action_area.tscn" id="2_bti28"]
 
@@ -11,23 +11,23 @@ size = Vector2(15, 10)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7becl"]
 size = Vector2(14, 7)
 
-[node name="chest" type="Node2D"]
+[node name="chest" type="Node2D" unique_id=1245396022]
 script = ExtResource("1_bti28")
 objects = Array[PackedScene]([ExtResource("2_7becl")])
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1132543566]
 texture = ExtResource("1_qwb25")
 
-[node name="ActionArea" parent="." instance=ExtResource("2_bti28")]
+[node name="ActionArea" parent="." unique_id=16599562 instance=ExtResource("2_bti28")]
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ActionArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ActionArea" unique_id=359323624]
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_k1c5p")
 debug_color = Color(0.8987206, 0.31465766, 0, 0.41960785)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1972219738]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=285966453]
 position = Vector2(0, -3.5)
 shape = SubResource("RectangleShape2D_7becl")

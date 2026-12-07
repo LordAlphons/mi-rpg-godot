@@ -1,44 +1,44 @@
-[gd_scene load_steps=5 format=3 uid="uid://chx1hfkay2050"]
+[gd_scene format=3 uid="uid://chx1hfkay2050"]
 
 [ext_resource type="PackedScene" uid="uid://16juagq6cs3p" path="res://Scenes/player/player.tscn" id="1_4fv86"]
 [ext_resource type="PackedScene" uid="uid://bgr3kndeirfr8" path="res://Scenes/tilemap/house_principio.tscn" id="1_prq1n"]
 [ext_resource type="PackedScene" uid="uid://b6agf8xgws67v" path="res://Scenes/UI/ui_general_group.tscn" id="3_expmu"]
 [ext_resource type="PackedScene" uid="uid://cfyli6un1g5l6" path="res://Scenes/Items/recolectable_item.tscn" id="4_rt7qh"]
 
-[node name="HousePlayer" type="Node2D"]
+[node name="HousePlayer" type="Node2D" unique_id=458950686]
 
-[node name="house_principio" parent="." instance=ExtResource("1_prq1n")]
+[node name="house_principio" parent="." unique_id=609688213 instance=ExtResource("1_prq1n")]
 
-[node name="player" parent="." instance=ExtResource("1_4fv86")]
+[node name="player" parent="." unique_id=1810070994 instance=ExtResource("1_4fv86")]
 position = Vector2(137, 123)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=989680996]
 
-[node name="UIGeneralGroup" parent="CanvasLayer" instance=ExtResource("3_expmu")]
+[node name="UIGeneralGroup" parent="CanvasLayer" unique_id=2090296286 instance=ExtResource("3_expmu")]
 
-[node name="RecolectableItem" parent="." instance=ExtResource("4_rt7qh")]
+[node name="RecolectableItem" parent="." unique_id=1979789865 instance=ExtResource("4_rt7qh")]
 position = Vector2(69, 96)
 scale = Vector2(0.5, 0.5)
 idItem = 2
 value = 5
 
-[node name="RecolectableItem5" parent="." instance=ExtResource("4_rt7qh")]
+[node name="RecolectableItem5" parent="." unique_id=850691978 instance=ExtResource("4_rt7qh")]
 position = Vector2(161, 99)
 scale = Vector2(0.5, 0.5)
 idItem = 5
 value = 10
 
-[node name="RecolectableItem3" parent="." instance=ExtResource("4_rt7qh")]
+[node name="RecolectableItem3" parent="." unique_id=1611281591 instance=ExtResource("4_rt7qh")]
 position = Vector2(112, 99)
 scale = Vector2(0.5, 0.5)
 idItem = 4
 
-[node name="RecolectableItem4" parent="." instance=ExtResource("4_rt7qh")]
+[node name="RecolectableItem4" parent="." unique_id=248309010 instance=ExtResource("4_rt7qh")]
 position = Vector2(123, 65)
 scale = Vector2(0.5, 0.5)
 idItem = 3
 
-[node name="RecolectableItem2" parent="." instance=ExtResource("4_rt7qh")]
+[node name="RecolectableItem2" parent="." unique_id=1301680062 instance=ExtResource("4_rt7qh")]
 position = Vector2(69, 135)
 scale = Vector2(0.5, 0.5)
 idItem = 1

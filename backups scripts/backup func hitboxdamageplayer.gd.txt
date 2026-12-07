@@ -1,5 +1,0 @@
-func setup(parent, body, direct, id):
-	parentNode = parent
-	posicion = Vector2(body.global_position)
-	direccion = direct
-	idDamage = id

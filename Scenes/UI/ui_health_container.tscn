@@ -1,21 +1,21 @@
-[gd_scene load_steps=3 format=3 uid="uid://baj5urhisxm7y"]
+[gd_scene format=3 uid="uid://baj5urhisxm7y"]
 
-[ext_resource type="Texture2D" uid="uid://cymvreeegxvth" path="res://Resources/UI/Hearts_Red_5.png" id="1_q0dwr"]
-[ext_resource type="Texture2D" uid="uid://dy2q4kbknn14s" path="res://Resources/UI/Hearts_Red_1.png" id="2_iif5j"]
+[ext_resource type="Texture2D" uid="uid://f5siknppr008" path="res://Resources/UI/Hearts_Red_5.png" id="1_q0dwr"]
+[ext_resource type="Texture2D" uid="uid://dwcxykrvub1hx" path="res://Resources/UI/Hearts_Red_1.png" id="2_iif5j"]
 
-[node name="UIHealthContainer" type="Panel"]
+[node name="UIHealthContainer" type="Panel" unique_id=1187490976]
 self_modulate = Color(1, 1, 1, 0)
 offset_right = 8.0
 offset_bottom = 8.0
 
-[node name="lifeVacia" type="TextureRect" parent="."]
+[node name="lifeVacia" type="TextureRect" parent="." unique_id=787626095]
 layout_mode = 0
 offset_right = 47.0
 offset_bottom = 16.0
 texture = ExtResource("1_q0dwr")
 stretch_mode = 1
 
-[node name="lifefull" type="TextureRect" parent="."]
+[node name="lifefull" type="TextureRect" parent="." unique_id=1011424347]
 layout_mode = 0
 offset_right = 47.0
 offset_bottom = 16.0

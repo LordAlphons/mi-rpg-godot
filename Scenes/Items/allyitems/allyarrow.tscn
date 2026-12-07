@@ -1,25 +1,25 @@
-[gd_scene load_steps=4 format=3 uid="uid://dkc0thstv4p1s"]
+[gd_scene format=3 uid="uid://dkc0thstv4p1s"]
 
 [ext_resource type="Script" uid="uid://cffv8d3a4u0pa" path="res://Scripts/Items/allydamage.gd" id="1_vtdkr"]
-[ext_resource type="Texture2D" uid="uid://bjllwkqwrk046" path="res://Resources/UI/arrow_02.png" id="1_xgl1k"]
+[ext_resource type="Texture2D" uid="uid://b7861y30h1m15" path="res://Resources/UI/arrow_02.png" id="1_xgl1k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vtdkr"]
 size = Vector2(2, 14)
 
-[node name="allyarrow" type="CharacterBody2D"]
+[node name="allyarrow" type="CharacterBody2D" unique_id=1648251526]
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_vtdkr")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1556380417]
 rotation = 0.7853982
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_xgl1k")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=713091143]
 collision_layer = 0
 collision_mask = 16
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1375725331]
 position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_vtdkr")
