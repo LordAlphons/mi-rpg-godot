@@ -81,7 +81,7 @@ signal arrows_changed(new_value: int, max_value: int)
 		arrows_changed.emit(arrows, max_arrows)
 
 @export var level: int = 1
-@export var exp: int = 0
+@export var experience: int = 0
 @export var linked_gf_ids: Array[String] = []
 
 
@@ -144,12 +144,13 @@ func to_dict() -> Dictionary:
 		"arrows": arrows,
 		"max_arrows": max_arrows,
 		"level": level,
-		"exp": exp,
+		"experience": experience,
 		"linked_gf_ids": linked_gf_ids.duplicate(),
 	}
 
 
 func from_dict(data: Dictionary) -> void:
+	player_id = int(data.get("player_id", player_id))
 	max_health = int(data.get("max_health", max_health))
 	health = int(data.get("health", health))
 	max_magic = int(data.get("max_magic", max_magic))
@@ -159,7 +160,8 @@ func from_dict(data: Dictionary) -> void:
 	max_arrows = int(data.get("max_arrows", max_arrows))
 	arrows = int(data.get("arrows", arrows))
 	level = maxi(1, int(data.get("level", level)))
-	exp = maxi(0, int(data.get("exp", exp)))
+	var raw_experience: Variant = data.get("experience", data.get("exp", experience))
+	experience = maxi(0, int(raw_experience))
 
 	var raw_gfs: Variant = data.get("linked_gf_ids", [])
 	linked_gf_ids.clear()
