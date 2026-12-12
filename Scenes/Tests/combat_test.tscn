@@ -1,8 +1,8 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3 uid="uid://sg263cuqqlq0"]
 
-[ext_resource type="Script" path="res://Scenes/Tests/combat_test.gd" id="1_test"]
-[ext_resource type="Script" path="res://Scripts/Combat/hitbox_component.gd" id="2_hitbox"]
-[ext_resource type="Script" path="res://Scripts/Combat/hurtbox_component.gd" id="3_hurtbox"]
+[ext_resource type="Script" uid="uid://dej2b1hktjmwj" path="res://Scenes/Tests/combat_test.gd" id="1_test"]
+[ext_resource type="Script" uid="uid://cct1j2gvrr1q" path="res://Scripts/Combat/hitbox_component.gd" id="2_hitbox"]
+[ext_resource type="Script" uid="uid://dv7usrlv1woki" path="res://Scripts/Combat/hurtbox_component.gd" id="3_hurtbox"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
 size = Vector2(16, 16)
@@ -10,27 +10,27 @@ size = Vector2(16, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
 size = Vector2(16, 16)
 
-[node name="CombatTest" type="Node2D"]
+[node name="CombatTest" type="Node2D" unique_id=1042056696]
 script = ExtResource("1_test")
 
-[node name="Player" type="Node2D" parent="."]
+[node name="Player" type="Node2D" parent="." unique_id=1037933820]
 
-[node name="Enemy" type="Node2D" parent="."]
+[node name="Enemy" type="Node2D" parent="." unique_id=423517647]
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" type="Area2D" parent="." unique_id=546131654]
 collision_layer = 16
 collision_mask = 0
 script = ExtResource("2_hitbox")
 damage = 3
 knockback = 120.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1571534900]
 shape = SubResource("RectangleShape2D_hitbox")
 
-[node name="Hurtbox" type="Area2D" parent="."]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=497095915]
 collision_layer = 4
 collision_mask = 16
 script = ExtResource("3_hurtbox")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1806625878]
 shape = SubResource("RectangleShape2D_hurtbox")
