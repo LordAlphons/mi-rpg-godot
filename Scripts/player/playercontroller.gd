@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+const MELEE_SLASH_SCENE = preload("res://Resources/Effects/SwordSlash/MeleeSlash.tscn")
+
 @export var speed: int = 75
 @export var typeDamage = 2
 
@@ -7,7 +9,6 @@ extends CharacterBody2D
 @onready var sprite = $Sprite2D
 @onready var marker = $Marker2D
 @onready var actionArea = $Marker2D/Area2D
-@onready var hitboxDamage = $HitboxDamage
 @onready var animationTree = $AnimationTree
 @onready var playerInput: PlayerInput = $PlayerInput
 
@@ -65,20 +66,16 @@ func update_direction():
 		if velocity.x < 0:
 			lastDireccionHitDamage = "LEFT"
 			marker.rotation = deg_to_rad(-90)
-			hitboxDamage.rotation = deg_to_rad(-90)
 		else:
 			lastDireccionHitDamage = "RIGHT"
 			marker.rotation = deg_to_rad(90)
-			hitboxDamage.rotation = deg_to_rad(90)
 	else:
 		if velocity.y < 0:
 			lastDireccionHitDamage = "UP"
 			marker.rotation = deg_to_rad(0)
-			hitboxDamage.rotation = deg_to_rad(0)
 		else:
 			lastDireccionHitDamage = "DOWN"
 			marker.rotation = deg_to_rad(180)
-			hitboxDamage.rotation = deg_to_rad(180)
 
 func _physics_process(delta):
 	validateInput()
@@ -118,6 +115,12 @@ func start_attack():
 		create_hitbox()
 
 func create_hitbox():
+	if typeDamage == 2:
+		var slash: MeleeSlash = MELEE_SLASH_SCENE.instantiate()
+		slash.setup(lastDireccionHitDamage, self, marker.global_position, 1, 0.0)
+		get_tree().current_scene.add_child(slash)
+		return
+
 	# Usar lastDireccionHitDamage para asegurar dirección correcta
 	hitboxDamageScript.setup(self.get_parent(), marker, lastDireccionHitDamage, typeDamage)
 	hitboxDamageScript.createDamage()

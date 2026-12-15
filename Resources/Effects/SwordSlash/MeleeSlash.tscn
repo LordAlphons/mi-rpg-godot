@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bjgvqn164on2q"]
+
+[ext_resource type="Script" uid="uid://ngpdk4tzrtr2u" path="res://Resources/Effects/SwordSlash/MeleeSlash.gd" id="1_slash"]
+[ext_resource type="SpriteFrames" path="res://Resources/Effects/SwordSlash/fx-slash2-frost.tres" id="2_frames"]
+[ext_resource type="Script" uid="uid://cct1j2gvrr1q" path="res://Scripts/Combat/hitbox_component.gd" id="3_hitbox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
+size = Vector2(22, 30)
+
+[node name="MeleeSlash" type="Node2D"]
+script = ExtResource("1_slash")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("2_frames")
+animation = &"slash-arc"
+
+[node name="HitboxComponent" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3_hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent"]
+position = Vector2(10, 0)
+shape = SubResource("RectangleShape2D_hitbox")

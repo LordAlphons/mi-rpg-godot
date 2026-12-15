@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bdr574fsri5fx"]
+
+[ext_resource type="Script" uid="uid://ej4jzhf4zafs0" path="res://Scenes/Tests/melee_slash_test.gd" id="1_test"]
+[ext_resource type="Script" uid="uid://dv7usrlv1woki" path="res://Scripts/Combat/hurtbox_component.gd" id="2_hurtbox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(16, 16)
+
+[node name="MeleeSlashTest" type="Node2D"]
+script = ExtResource("1_test")
+
+[node name="Player" type="Node2D" parent="."]
+
+[node name="Enemy" type="Node2D" parent="."]
+
+[node name="EnemyHurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 16
+script = ExtResource("2_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHurtbox"]
+shape = SubResource("RectangleShape2D_hurtbox")
+
+[node name="SelfHurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 16
+script = ExtResource("2_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SelfHurtbox"]
+shape = SubResource("RectangleShape2D_hurtbox")
