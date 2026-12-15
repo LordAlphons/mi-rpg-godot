@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bbus8pvs5p7yr" path="res://Scripts/player/playercontroller.gd" id="1_6nuwh"]
 [ext_resource type="Texture2D" uid="uid://bho8q0j6e4ui6" path="res://Resources/player/edicion1.png" id="2_eo61r"]
-[ext_resource type="Script" uid="uid://c4p7m2x9k1v6n" path="res://Scripts/Core/player_input.gd" id="3_playerinput"]
+[ext_resource type="Script" uid="uid://c4p7m2yak1v6n" path="res://Scripts/Core/player_input.gd" id="3_playerinput"]
 
 [sub_resource type="Animation" id="Animation_xqdl5"]
 length = 0.001
@@ -414,18 +414,6 @@ position = Vector2(0, -7)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_mxepk")
 debug_color = Color(0.26098996, 0.6343383, 0, 0.41960785)
-
-[node name="HitboxDamage" type="Marker2D" parent="." unique_id=593646280]
-
-[node name="Area2D" type="Area2D" parent="HitboxDamage" unique_id=336304549]
-collision_layer = 0
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxDamage/Area2D" unique_id=2129982254]
-position = Vector2(1, -7)
-rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_mxepk")
-debug_color = Color(0.91887265, 0.2770579, 0.20146045, 0.41960785)
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=738163166]
 tree_root = SubResource("AnimationNodeStateMachine_ua3np")
