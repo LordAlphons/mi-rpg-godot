@@ -8,6 +8,7 @@ extends Node2D
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var hitbox: HitboxComponent = $HitboxComponent
+@onready var hitbox_shape: CollisionShape2D = $HitboxComponent/CollisionShape2D
 
 var _direccion := "RIGHT"
 var _source: Node
@@ -28,7 +29,6 @@ func _ready() -> void:
 	hitbox.owner_node = _source
 	hitbox.damage = _damage
 	hitbox.knockback = _knockback
-	hitbox.monitorable = false
 
 	var ccw := counterclockwise
 
@@ -58,4 +58,4 @@ func _ready() -> void:
 
 func _on_frame_changed() -> void:
 	var active := sprite.frame >= hitbox_start_frame and sprite.frame <= hitbox_end_frame
-	hitbox.set_deferred("monitorable", active)
+	hitbox_shape.set_deferred("disabled", not active)
