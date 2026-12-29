@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bbus8pvs5p7yr" path="res://Scripts/player/playercontroller.gd" id="1_6nuwh"]
 [ext_resource type="Texture2D" uid="uid://bho8q0j6e4ui6" path="res://Resources/player/edicion1.png" id="2_eo61r"]
 [ext_resource type="Script" uid="uid://c4p7m2yak1v6n" path="res://Scripts/Core/player_input.gd" id="3_playerinput"]
+[ext_resource type="Resource" uid="uid://qth88em7u4ry" path="res://Resources/Items/sword.tres" id="4_weapon"]
 
 [sub_resource type="Animation" id="Animation_xqdl5"]
 length = 0.001
@@ -382,6 +383,7 @@ transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition
 
 [node name="player" type="CharacterBody2D" unique_id=1919874921]
 script = ExtResource("1_6nuwh")
+equipped_weapon = ExtResource("4_weapon")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1004301229]
 texture_filter = 1

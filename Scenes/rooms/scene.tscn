@@ -4,6 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://bgr3kndeirfr8" path="res://Scenes/tilemap/house_principio.tscn" id="1_prq1n"]
 [ext_resource type="PackedScene" uid="uid://b6agf8xgws67v" path="res://Scenes/UI/ui_general_group.tscn" id="3_expmu"]
 [ext_resource type="PackedScene" uid="uid://cfyli6un1g5l6" path="res://Scenes/Items/recolectable_item.tscn" id="4_rt7qh"]
+[ext_resource type="Resource" uid="uid://omllvyd3fycu" path="res://Resources/Items/heart.tres" id="5_heart"]
+[ext_resource type="Resource" uid="uid://3glsx95rte2b" path="res://Resources/Items/coin.tres" id="5_coin"]
+[ext_resource type="Resource" uid="uid://dh97in6eihtu" path="res://Resources/Items/arrow.tres" id="5_arrow"]
+[ext_resource type="Resource" uid="uid://z97fk7nzh371" path="res://Resources/Items/bombs.tres" id="5_bombs"]
+[ext_resource type="Resource" uid="uid://vk5qnkzrlasq" path="res://Resources/Items/potion_blue.tres" id="5_potion_blue"]
 
 [node name="HousePlayer" type="Node2D" unique_id=458950686]
 
@@ -19,26 +24,26 @@ position = Vector2(137, 123)
 [node name="RecolectableItem" parent="." unique_id=1979789865 instance=ExtResource("4_rt7qh")]
 position = Vector2(69, 96)
 scale = Vector2(0.5, 0.5)
-idItem = 2
+item_data = ExtResource("5_coin")
 value = 5
 
 [node name="RecolectableItem5" parent="." unique_id=850691978 instance=ExtResource("4_rt7qh")]
 position = Vector2(161, 99)
 scale = Vector2(0.5, 0.5)
-idItem = 5
+item_data = ExtResource("5_potion_blue")
 value = 10
 
 [node name="RecolectableItem3" parent="." unique_id=1611281591 instance=ExtResource("4_rt7qh")]
 position = Vector2(112, 99)
 scale = Vector2(0.5, 0.5)
-idItem = 4
+item_data = ExtResource("5_bombs")
 
 [node name="RecolectableItem4" parent="." unique_id=248309010 instance=ExtResource("4_rt7qh")]
 position = Vector2(123, 65)
 scale = Vector2(0.5, 0.5)
-idItem = 3
+item_data = ExtResource("5_arrow")
 
 [node name="RecolectableItem2" parent="." unique_id=1301680062 instance=ExtResource("4_rt7qh")]
 position = Vector2(69, 135)
 scale = Vector2(0.5, 0.5)
-idItem = 1
+item_data = ExtResource("5_heart")

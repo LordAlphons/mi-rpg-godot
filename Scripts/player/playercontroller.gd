@@ -1,9 +1,7 @@
 extends CharacterBody2D
 
-const MELEE_SLASH_SCENE = preload("res://Resources/Effects/SwordSlash/MeleeSlash.tscn")
-
 @export var speed: int = 75
-@export var typeDamage = 2
+@export var equipped_weapon: WeaponData
 
 @onready var animation = $AnimationPlayer
 @onready var sprite = $Sprite2D
@@ -15,8 +13,6 @@ const MELEE_SLASH_SCENE = preload("res://Resources/Effects/SwordSlash/MeleeSlash
 var moveDirection = Vector2.ZERO
 var nearestActionable: ActionArea
 var nearbyActionables: Array[ActionArea] = []
-var direccionHitDamage = "DOWN"
-var hitboxDamageScript: PlayerHitboxDamage = PlayerHitboxDamage.new()
 
 # NUEVO: Guardar última dirección válida
 var lastMoveDirection: Vector2 = Vector2.DOWN  # Empezar mirando abajo por defecto
@@ -166,12 +162,13 @@ func _on_interact_pressed() -> void:
 func start_attack():
 	if _is_input_blocked():
 		return
+	if equipped_weapon == null or equipped_weapon.attack_scene == null:
+		return
 	is_attacking = true
-	attack_timer = 0.30
+	attack_timer = equipped_weapon.cooldown
 
 	# Guardar la dirección al iniciar el ataque y usarla durante todo el golpe
 	attack_direction = lastDireccionHitDamage
-	direccionHitDamage = attack_direction
 
 	animationTree["parameters/conditions/Attacking"] = true
 	animationTree["parameters/conditions/Idleling"] = false
@@ -184,14 +181,23 @@ func _on_attack_hitbox_timer_timeout() -> void:
 		create_hitbox()
 
 func create_hitbox():
-	if typeDamage == 2:
-		var slash: MeleeSlash = MELEE_SLASH_SCENE.instantiate()
-		slash.setup(attack_direction, self, marker.global_position, 1, 0.0)
-		get_tree().current_scene.add_child(slash)
+	if equipped_weapon == null or equipped_weapon.attack_scene == null:
 		return
 
-	hitboxDamageScript.setup(self.get_parent(), marker, attack_direction, typeDamage)
-	hitboxDamageScript.createDamage()
+	var attack_instance := equipped_weapon.attack_scene.instantiate()
+	var slash := attack_instance as MeleeSlash
+	if slash == null:
+		attack_instance.free()
+		return
+
+	slash.setup(
+		attack_direction,
+		self,
+		marker.global_position,
+		equipped_weapon.damage,
+		equipped_weapon.knockback
+	)
+	get_tree().current_scene.add_child(slash)
 
 func _on_action_area_entered(area: Area2D) -> void:
 	if not (area is ActionArea):

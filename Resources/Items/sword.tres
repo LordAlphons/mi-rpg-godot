@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3 uid="uid://qth88em7u4ry"]
+
+[ext_resource type="Script" uid="uid://6pvo0w05cfnd" path="res://Scripts/Data/weapon_data.gd" id="1_weapon"]
+[ext_resource type="PackedScene" uid="uid://bjgvqn164on2q" path="res://Resources/Effects/SwordSlash/MeleeSlash.tscn" id="2_attack"]
+
+[resource]
+script = ExtResource("1_weapon")
+id = &"sword"
+display_name = "Espada"
+description = "Arma de combate cuerpo a cuerpo."
+stackable = false
+max_stack = 1
+damage = 1
+knockback = 0.0
+cooldown = 0.3
+attack_scene = ExtResource("2_attack")
