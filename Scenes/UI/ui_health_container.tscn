@@ -10,7 +10,7 @@ offset_bottom = 8.0
 
 [node name="lifeVacia" type="TextureRect" parent="." unique_id=787626095]
 layout_mode = 0
-offset_right = 47.0
+offset_right = 48.0
 offset_bottom = 16.0
 texture = ExtResource("1_q0dwr")
 stretch_mode = 1
