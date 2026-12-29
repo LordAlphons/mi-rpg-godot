@@ -97,7 +97,7 @@ func _physics_process(_delta: float) -> void:
 
 	var frame: int = active_slash.sprite.frame
 	var active_range: bool = frame >= active_slash.hitbox_start_frame and frame <= active_slash.hitbox_end_frame
-	var monitorable_now: bool = active_slash.hitbox.monitorable
+	var monitorable_now: bool = not active_slash.hitbox_shape.disabled
 	if monitorable_now and not active_range:
 		frame_violations += 1
 		print(
