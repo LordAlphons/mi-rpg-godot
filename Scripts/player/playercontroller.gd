@@ -38,6 +38,10 @@ func _ready():
 	attack_hitbox_timer.timeout.connect(_on_attack_hitbox_timer_timeout)
 	add_child(attack_hitbox_timer)
 	_connect_dialogue_signals()
+	if equipped_weapon != null and playerInput != null:
+		var player_data: PlayerData = GameSession.get_player(playerInput.player_index)
+		if player_data != null:
+			player_data.equipped_item = equipped_weapon
 
 func _connect_dialogue_signals() -> void:
 	if not Engine.has_singleton("DialogueManager"):

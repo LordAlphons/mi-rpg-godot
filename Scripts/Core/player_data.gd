@@ -1,12 +1,10 @@
 extends Resource
 class_name PlayerData
 
-signal health_changed(new_value: int, max_value: int)
-signal max_health_changed(new_max: int)
-signal magic_changed(new_value: int, max_value: int)
-signal max_magic_changed(new_max: int)
-signal bombs_changed(new_value: int, max_value: int)
-signal arrows_changed(new_value: int, max_value: int)
+signal health_changed(current: int, maximum: int)
+signal mana_changed(current: int, maximum: int)
+signal stats_changed(bombs: int, max_bombs: int, arrows: int, max_arrows: int)
+signal equipped_changed(item: ItemData)
 
 @export var player_id: int = 0
 
@@ -15,10 +13,12 @@ signal arrows_changed(new_value: int, max_value: int)
 		var clamped_max: int = maxi(value, 1)
 		if max_health == clamped_max:
 			return
+		var previous_health: int = health
 		max_health = clamped_max
-		max_health_changed.emit(max_health)
 		if health > max_health:
 			health = max_health
+		if health == previous_health:
+			health_changed.emit(health, max_health)
 
 @export var health: int = 1:
 	set(value):
@@ -33,10 +33,12 @@ signal arrows_changed(new_value: int, max_value: int)
 		var clamped_max: int = maxi(value, 0)
 		if max_magic == clamped_max:
 			return
+		var previous_magic: int = magic
 		max_magic = clamped_max
-		max_magic_changed.emit(max_magic)
 		if magic > max_magic:
 			magic = max_magic
+		if magic == previous_magic:
+			mana_changed.emit(magic, max_magic)
 
 @export var magic: int = 25:
 	set(value):
@@ -44,16 +46,19 @@ signal arrows_changed(new_value: int, max_value: int)
 		if magic == clamped:
 			return
 		magic = clamped
-		magic_changed.emit(magic, max_magic)
+		mana_changed.emit(magic, max_magic)
 
 @export var max_bombs: int = 3:
 	set(value):
 		var clamped_max: int = maxi(value, 0)
 		if max_bombs == clamped_max:
 			return
+		var previous_bombs: int = bombs
 		max_bombs = clamped_max
 		if bombs > max_bombs:
 			bombs = max_bombs
+		if bombs == previous_bombs:
+			stats_changed.emit(bombs, max_bombs, arrows, max_arrows)
 
 @export var bombs: int = 1:
 	set(value):
@@ -61,16 +66,19 @@ signal arrows_changed(new_value: int, max_value: int)
 		if bombs == clamped:
 			return
 		bombs = clamped
-		bombs_changed.emit(bombs, max_bombs)
+		stats_changed.emit(bombs, max_bombs, arrows, max_arrows)
 
 @export var max_arrows: int = 10:
 	set(value):
 		var clamped_max: int = maxi(value, 0)
 		if max_arrows == clamped_max:
 			return
+		var previous_arrows: int = arrows
 		max_arrows = clamped_max
 		if arrows > max_arrows:
 			arrows = max_arrows
+		if arrows == previous_arrows:
+			stats_changed.emit(bombs, max_bombs, arrows, max_arrows)
 
 @export var arrows: int = 3:
 	set(value):
@@ -78,7 +86,14 @@ signal arrows_changed(new_value: int, max_value: int)
 		if arrows == clamped:
 			return
 		arrows = clamped
-		arrows_changed.emit(arrows, max_arrows)
+		stats_changed.emit(bombs, max_bombs, arrows, max_arrows)
+
+var equipped_item: ItemData:
+	set(value):
+		if equipped_item == value:
+			return
+		equipped_item = value
+		equipped_changed.emit(equipped_item)
 
 @export var level: int = 1
 @export var experience: int = 0
