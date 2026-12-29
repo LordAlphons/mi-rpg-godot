@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://vk5qnkzrlasq"]
+
+[ext_resource type="Script" uid="uid://36fk88x74grs" path="res://Scripts/Data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" uid="uid://dxjoettq6dkvj" path="res://Resources/Items/potionBlue.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"potion_blue"
+display_name = "Poción azul"
+description = "Recupera magia al recogerla."
+icon = ExtResource("2_icon")
+stackable = true
+max_stack = 99

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://3glsx95rte2b"]
+
+[ext_resource type="Script" uid="uid://36fk88x74grs" path="res://Scripts/Data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" uid="uid://cj4lxqhgkf4sw" path="res://Resources/Items/coin.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"coin"
+display_name = "Moneda"
+description = "Añade monedas al total de la partida."
+icon = ExtResource("2_icon")
+stackable = true
+max_stack = 99

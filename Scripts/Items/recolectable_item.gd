@@ -1,25 +1,20 @@
 extends Area2D
 
-@export var idItem: int = 0
+@export var item_data: ItemData
 @export var value: int = 0
 
 
 func _ready() -> void:
-	match idItem:
-		1:
-			$Sprite2D.texture = preload("res://Resources/Items/heart.png")
-		2:
-			$Sprite2D.texture = preload("res://Resources/Items/coin.png")
-		3:
-			$Sprite2D.texture = preload("res://Resources/Items/arrow.png")
-		4:
-			$Sprite2D.texture = preload("res://Resources/Items/bombs.png")
-		5:
-			$Sprite2D.texture = preload("res://Resources/Items/potionBlue.png")
+	if item_data != null and item_data.icon != null:
+		$Sprite2D.texture = item_data.icon
 
 
 func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
+		return
+
+	if item_data == null:
+		queue_free()
 		return
 
 	var player_input := body.get_node_or_null("PlayerInput") as PlayerInput
@@ -27,19 +22,19 @@ func _on_body_entered(body: Node2D) -> void:
 	var player_data: PlayerData = GameSession.get_player(player_index)
 	var amount: int = value if value > 0 else 1
 
-	match idItem:
-		1:
+	match item_data.id:
+		&"heart":
 			if player_data != null:
 				player_data.add_health(amount)
-		2:
+		&"coin":
 			GameSession.add_coins(amount)
-		3:
+		&"arrow":
 			if player_data != null:
 				player_data.add_arrows(amount)
-		4:
+		&"bombs":
 			if player_data != null:
 				player_data.add_bombs(amount)
-		5:
+		&"potion_blue":
 			if player_data != null:
 				player_data.add_magic(amount)
 
