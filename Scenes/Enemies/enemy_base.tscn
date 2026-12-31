@@ -12,7 +12,7 @@ size = Vector2(12, 14)
 size = Vector2(16, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
-size = Vector2(20, 18)
+size = Vector2(16, 24)
 
 [node name="EnemyBase" type="CharacterBody2D"]
 collision_layer = 4

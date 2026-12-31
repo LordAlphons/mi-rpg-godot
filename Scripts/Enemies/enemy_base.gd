@@ -5,14 +5,34 @@ const RECOLECTABLE_ITEM_SCENE: PackedScene = preload("res://Scenes/Items/recolec
 const BASE_TINT: Color = Color(1, 0.45, 0.45, 1)
 const HIT_TINT: Color = Color(1, 1, 1, 1)
 
+# Enemy hitbox 16x24 at (0,0) and player hurtbox 14x23 at (0,2.5).
+const ENEMY_HITBOX_HALF_WIDTH: float = 8.0
+const ENEMY_HITBOX_HALF_HEIGHT: float = 12.0
+const PLAYER_HURTBOX_HALF_WIDTH: float = 7.0
+const PLAYER_HURTBOX_HALF_HEIGHT: float = 11.5
+const PLAYER_HURTBOX_CENTER_Y: float = 2.5
+# Extra margin so the attack starts outside contact and closes it while active.
+const ATTACK_TRIGGER_MARGIN: float = 3.0
+# Trigger box around the enemy root, in player-root-relative offsets.
+const ATTACK_TRIGGER_HALF_WIDTH: float = (
+	ENEMY_HITBOX_HALF_WIDTH + PLAYER_HURTBOX_HALF_WIDTH + ATTACK_TRIGGER_MARGIN
+)
+const ATTACK_TRIGGER_MIN_DY: float = (
+	-(ENEMY_HITBOX_HALF_HEIGHT + PLAYER_HURTBOX_HALF_HEIGHT + PLAYER_HURTBOX_CENTER_Y)
+	- ATTACK_TRIGGER_MARGIN
+)
+const ATTACK_TRIGGER_MAX_DY: float = (
+	ENEMY_HITBOX_HALF_HEIGHT + PLAYER_HURTBOX_HALF_HEIGHT - PLAYER_HURTBOX_CENTER_Y
+	+ ATTACK_TRIGGER_MARGIN
+)
+
 @export var max_health: int = 3
 @export var patrol_speed: float = 20.0
 @export var chase_speed: float = 40.0
 @export var patrol_radius: float = 20.0
 @export var detection_radius: float = 40.0
-@export var attack_range: float = 22.0
 @export var attack_cooldown: float = 0.9
-@export var attack_active_time: float = 0.12
+@export var attack_active_time: float = 0.2
 @export var attack_damage: int = 1
 @export var attack_knockback: float = 90.0
 @export var knockback_decay: float = 250.0
@@ -110,15 +130,24 @@ func _patrol() -> void:
 
 func _chase(target: Node2D) -> void:
 	var to_target: Vector2 = target.global_position - global_position
-	if to_target.length() <= attack_range:
-		velocity = Vector2.ZERO
-		move_and_slide()
-		if _attack_cooldown_timer <= 0.0:
-			_start_attack()
-		return
+	var in_trigger: bool = _is_within_attack_trigger(to_target)
+	if in_trigger and _attack_cooldown_timer <= 0.0:
+		_start_attack()
 
-	velocity = to_target.normalized() * chase_speed
+	# Advance during the active attack window, or chase if outside the trigger box.
+	# During cooldown inside the trigger box the enemy stays still.
+	var should_advance: bool = _attack_active_timer > 0.0 or not in_trigger
+	if should_advance and to_target.length_squared() > 0.0001:
+		velocity = to_target.normalized() * chase_speed
+	else:
+		velocity = Vector2.ZERO
 	move_and_slide()
+
+
+func _is_within_attack_trigger(to_target: Vector2) -> bool:
+	if absf(to_target.x) > ATTACK_TRIGGER_HALF_WIDTH:
+		return false
+	return to_target.y >= ATTACK_TRIGGER_MIN_DY and to_target.y <= ATTACK_TRIGGER_MAX_DY
 
 
 func _start_attack() -> void:
