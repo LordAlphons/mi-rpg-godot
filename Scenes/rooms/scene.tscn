@@ -9,6 +9,7 @@
 [ext_resource type="Resource" uid="uid://dh97in6eihtu" path="res://Resources/Items/arrow.tres" id="5_arrow"]
 [ext_resource type="Resource" uid="uid://z97fk7nzh371" path="res://Resources/Items/bombs.tres" id="5_bombs"]
 [ext_resource type="Resource" uid="uid://vk5qnkzrlasq" path="res://Resources/Items/potion_blue.tres" id="5_potion_blue"]
+[ext_resource type="Resource" path="res://Resources/Items/heart_container.tres" id="9_heart_container"]
 [ext_resource type="PackedScene" path="res://Scenes/Core/game_camera.tscn" id="6_camera"]
 [ext_resource type="PackedScene" path="res://Scenes/Interactables/dialogue_npc.tscn" id="7_npc"]
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/enemy_base.tscn" id="8_enemy"]
@@ -67,3 +68,8 @@ item_data = ExtResource("5_arrow")
 position = Vector2(69, 135)
 scale = Vector2(0.5, 0.5)
 item_data = ExtResource("5_heart")
+
+[node name="HeartContainer" parent="." instance=ExtResource("4_rt7qh")]
+position = Vector2(168, 40)
+scale = Vector2(0.75, 0.75)
+item_data = ExtResource("9_heart_container")
