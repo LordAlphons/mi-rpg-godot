@@ -1,10 +1,15 @@
 extends CharacterBody2D
 
+const DEATH_ANIMATION: StringName = &"death"
+const DEATH_LAST_FRAME: int = 265
+
 @export var speed: int = 75
 @export var equipped_weapon: WeaponData
 @export var hit_invulnerability_time: float = 0.6
 @export var hit_blink_interval: float = 0.1
 @export var knockback_decay: float = 250.0
+@export var death_fallback_time: float = 0.8
+@export var death_reload_delay: float = 1.0
 
 @onready var animation = $AnimationPlayer
 @onready var sprite = $Sprite2D
@@ -100,7 +105,7 @@ func _start_invulnerability() -> void:
 		sprite.modulate.a = 0.35
 
 func _update_hit_feedback(delta: float) -> void:
-	if _invulnerability_timer <= 0.0:
+	if _is_dead or _invulnerability_timer <= 0.0:
 		return
 	_invulnerability_timer = maxf(0.0, _invulnerability_timer - delta)
 	_blink_timer += delta
@@ -114,15 +119,19 @@ func _update_hit_feedback(delta: float) -> void:
 		_end_invulnerability()
 
 func _end_invulnerability() -> void:
+	if _is_dead:
+		return
 	_invulnerability_timer = 0.0
 	_blink_timer = 0.0
 	_blink_visible = true
-	if sprite != null and not _is_dead:
+	if sprite != null:
 		sprite.modulate.a = 1.0
 	_check_sustained_contact()
 
 func _check_sustained_contact() -> void:
-	if _is_dead or hurtbox == null or not playerInput.enabled:
+	if _is_dead:
+		return
+	if hurtbox == null or not playerInput.enabled:
 		return
 	for area: Area2D in hurtbox.get_overlapping_areas():
 		var hitbox := area as HitboxComponent
@@ -151,15 +160,36 @@ func _die() -> void:
 	_cancel_attack()
 	_invulnerability_timer = 0.0
 	_blink_timer = 0.0
+	_blink_visible = true
 	if sprite != null:
-		sprite.modulate.a = 0.35
+		sprite.modulate.a = 1.0
 	if hurtbox != null:
 		hurtbox.set_deferred("monitoring", false)
 		hurtbox.set_deferred("monitorable", false)
+	if animationTree != null:
+		animationTree.active = false
+	if animation != null and animation.has_animation(DEATH_ANIMATION):
+		animation.play(DEATH_ANIMATION)
+	elif sprite != null:
+		sprite.frame = DEATH_LAST_FRAME
 	_reset_scene_after_death()
 
 func _reset_scene_after_death() -> void:
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(death_fallback_time).timeout
+	if not is_inside_tree():
+		return
+	if sprite != null:
+		var animation_finished: bool = false
+		if animation == null:
+			animation_finished = true
+		elif not animation.is_playing() and animation.current_animation == DEATH_ANIMATION:
+			animation_finished = true
+		var reached_last_frame: bool = sprite.frame == DEATH_LAST_FRAME
+		if not animation_finished and not reached_last_frame:
+			if animation != null:
+				animation.stop()
+			sprite.frame = DEATH_LAST_FRAME
+	await get_tree().create_timer(maxf(death_reload_delay - death_fallback_time, 0.0)).timeout
 	if not is_inside_tree():
 		return
 	if player_data != null:
@@ -239,10 +269,10 @@ func _direction_to_vector(direction: String) -> Vector2:
 	return Vector2.DOWN
 
 func _physics_process(delta):
-	_update_hit_feedback(delta)
-
 	if _is_dead:
 		return
+
+	_update_hit_feedback(delta)
 
 	# Manejar timer de ataque
 	if is_attacking:
