@@ -5,6 +5,8 @@ extends Camera2D
 
 
 func _ready() -> void:
+	if target == null and get_parent() != null:
+		target = get_parent().get_node_or_null("player") as Node2D
 	if target == null:
 		push_warning("GameCamera: objetivo no asignado en '%s'." % str(get_path()))
 		return

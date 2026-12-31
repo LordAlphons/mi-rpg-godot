@@ -20,16 +20,16 @@
 position = Vector2(137, 123)
 
 [node name="GameCamera" parent="." instance=ExtResource("6_camera")]
-limit_left = 0
-limit_top = 0
-limit_right = 256
-limit_bottom = 192
+limit_left = 39
+limit_top = 21
+limit_right = 295
+limit_bottom = 213
 zoom = Vector2(1, 1)
 position_smoothing_enabled = false
 target = NodePath("../player")
 
 [node name="DialogueNPC" parent="." instance=ExtResource("7_npc")]
-position = Vector2(200, 120)
+position = Vector2(120, 165)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=989680996]
 
