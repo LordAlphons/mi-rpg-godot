@@ -24,6 +24,10 @@ func _on_body_entered(body: Node2D) -> void:
 	var amount: int = value if value > 0 else 1
 
 	match item_data.id:
+		&"heart_container":
+			if player_data != null and player_data.add_max_health(amount):
+				queue_free()
+			return
 		&"heart":
 			if player_data != null:
 				player_data.add_health(amount)

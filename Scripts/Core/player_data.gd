@@ -7,6 +7,7 @@ signal stats_changed(bombs: int, max_bombs: int, arrows: int, max_arrows: int)
 signal equipped_changed(item: ItemData)
 
 @export var player_id: int = 0
+@export var max_health_cap: int = 10
 
 @export var max_health: int = 3:
 	set(value):
@@ -107,6 +108,17 @@ func _init(p_id: int = 0) -> void:
 
 func add_health(amount: int) -> void:
 	health += amount
+
+
+func add_max_health(amount: int = 1) -> bool:
+	if amount <= 0:
+		return false
+	var cap: int = maxi(max_health_cap, 1)
+	if max_health >= cap:
+		return false
+	max_health = mini(max_health + amount, cap)
+	health = max_health
+	return true
 
 
 func take_damage(amount: int) -> void:
