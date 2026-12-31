@@ -20,7 +20,7 @@ signal equipped_changed(item: ItemData)
 		if health == previous_health:
 			health_changed.emit(health, max_health)
 
-@export var health: int = 1:
+@export var health: int = 3:
 	set(value):
 		var clamped: int = clampi(value, 0, max_health)
 		if health == clamped:
@@ -102,6 +102,7 @@ var equipped_item: ItemData:
 
 func _init(p_id: int = 0) -> void:
 	player_id = p_id
+	health = max_health
 
 
 func add_health(amount: int) -> void:
@@ -167,7 +168,7 @@ func to_dict() -> Dictionary:
 func from_dict(data: Dictionary) -> void:
 	player_id = int(data.get("player_id", player_id))
 	max_health = int(data.get("max_health", max_health))
-	health = int(data.get("health", health))
+	health = int(data.get("health", max_health))
 	max_magic = int(data.get("max_magic", max_magic))
 	magic = int(data.get("magic", magic))
 	max_bombs = int(data.get("max_bombs", max_bombs))

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bho8q0j6e4ui6" path="res://Resources/player/edicion1.png" id="2_eo61r"]
 [ext_resource type="Script" uid="uid://c4p7m2yak1v6n" path="res://Scripts/Core/player_input.gd" id="3_playerinput"]
 [ext_resource type="Resource" uid="uid://qth88em7u4ry" path="res://Resources/Items/sword.tres" id="4_weapon"]
+[ext_resource type="Script" uid="uid://dv7usrlv1woki" path="res://Scripts/Combat/hurtbox_component.gd" id="5_hurtbox"]
 
 [sub_resource type="Animation" id="Animation_xqdl5"]
 length = 0.001
@@ -256,6 +257,9 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eo61r"]
 size = Vector2(14, 23)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(14, 23)
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mxepk"]
 radius = 8.0
 height = 20.0
@@ -402,6 +406,15 @@ libraries/ = SubResource("AnimationLibrary_gw3rj")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2110468575]
 position = Vector2(0, 2.5)
 shape = SubResource("RectangleShape2D_eo61r")
+
+[node name="HurtboxComponent" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 32
+script = ExtResource("5_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent"]
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_hurtbox")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=110107282]
 
