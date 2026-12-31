@@ -399,8 +399,6 @@ region_rect = Rect2(0, 0, 560, 512)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1713169218]
 libraries/ = SubResource("AnimationLibrary_gw3rj")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1603668232]
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2110468575]
 position = Vector2(0, 2.5)
 shape = SubResource("RectangleShape2D_eo61r")

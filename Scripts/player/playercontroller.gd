@@ -22,7 +22,6 @@ var is_attacking: bool = false
 var attack_timer: float = 0.0
 var attack_direction: String = "DOWN"
 var attack_hitbox_timer: Timer
-var is_in_dialogue: bool = false
 
 func _ready():
 	add_to_group("player")
@@ -37,32 +36,21 @@ func _ready():
 	attack_hitbox_timer.wait_time = 0.1
 	attack_hitbox_timer.timeout.connect(_on_attack_hitbox_timer_timeout)
 	add_child(attack_hitbox_timer)
-	_connect_dialogue_signals()
+	var dialogue_manager := get_node_or_null("/root/DialogueManager")
+	if dialogue_manager != null and not dialogue_manager.is_connected("dialogue_started", _on_dialogue_started):
+		dialogue_manager.connect("dialogue_started", _on_dialogue_started)
 	if equipped_weapon != null and playerInput != null:
 		var player_data: PlayerData = GameSession.get_player(playerInput.player_index)
 		if player_data != null:
 			player_data.equipped_item = equipped_weapon
 
-func _connect_dialogue_signals() -> void:
-	if not Engine.has_singleton("DialogueManager"):
-		return
-	var dialogue_manager: Object = Engine.get_singleton("DialogueManager")
-	if not dialogue_manager.is_connected("dialogue_started", _on_dialogue_started):
-		dialogue_manager.connect("dialogue_started", _on_dialogue_started)
-	if not dialogue_manager.is_connected("dialogue_ended", _on_dialogue_ended):
-		dialogue_manager.connect("dialogue_ended", _on_dialogue_ended)
-
 func _on_dialogue_started(_resource: Resource) -> void:
-	is_in_dialogue = true
 	moveDirection = Vector2.ZERO
 	velocity = Vector2.ZERO
 	_cancel_attack()
 
-func _on_dialogue_ended(_resource: Resource) -> void:
-	is_in_dialogue = false
-
 func _is_input_blocked() -> bool:
-	return is_in_dialogue or not playerInput.enabled
+	return not playerInput.enabled
 
 func _cancel_attack() -> void:
 	if attack_hitbox_timer != null:

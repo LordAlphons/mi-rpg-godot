@@ -9,6 +9,8 @@
 [ext_resource type="Resource" uid="uid://dh97in6eihtu" path="res://Resources/Items/arrow.tres" id="5_arrow"]
 [ext_resource type="Resource" uid="uid://z97fk7nzh371" path="res://Resources/Items/bombs.tres" id="5_bombs"]
 [ext_resource type="Resource" uid="uid://vk5qnkzrlasq" path="res://Resources/Items/potion_blue.tres" id="5_potion_blue"]
+[ext_resource type="PackedScene" path="res://Scenes/Core/game_camera.tscn" id="6_camera"]
+[ext_resource type="PackedScene" path="res://Scenes/Interactables/dialogue_npc.tscn" id="7_npc"]
 
 [node name="HousePlayer" type="Node2D" unique_id=458950686]
 
@@ -16,6 +18,18 @@
 
 [node name="player" parent="." unique_id=1810070994 instance=ExtResource("1_4fv86")]
 position = Vector2(137, 123)
+
+[node name="GameCamera" parent="." instance=ExtResource("6_camera")]
+limit_left = 39
+limit_top = 21
+limit_right = 295
+limit_bottom = 213
+zoom = Vector2(1, 1)
+position_smoothing_enabled = false
+target = NodePath("../player")
+
+[node name="DialogueNPC" parent="." instance=ExtResource("7_npc")]
+position = Vector2(120, 165)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=989680996]
 
