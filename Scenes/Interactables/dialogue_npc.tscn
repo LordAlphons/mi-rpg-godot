@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Interactables/dialogue_npc.gd" id="1_npc"]
+[ext_resource type="Texture2D" uid="uid://g22rh4r6j241" path="res://Resources/player/male_quieto.png" id="2_sprite"]
+[ext_resource type="PackedScene" uid="uid://4xjkpwvro37v" path="res://Scenes/Importants/action_area.tscn" id="3_area"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_npc"]
+size = Vector2(20, 20)
+
+[node name="DialogueNPC" type="Node2D"]
+script = ExtResource("1_npc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.65, 0.85, 1, 1)
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_sprite")
+
+[node name="ActionArea" parent="." instance=ExtResource("3_area")]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ActionArea"]
+shape = SubResource("RectangleShape2D_npc")
