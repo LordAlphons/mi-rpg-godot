@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bho8q0j6e4ui6" path="res://Resources/player/edicion1.png" id="2_eo61r"]
 [ext_resource type="Script" uid="uid://c4p7m2yak1v6n" path="res://Scripts/Core/player_input.gd" id="3_playerinput"]
 [ext_resource type="Resource" uid="uid://qth88em7u4ry" path="res://Resources/Items/sword.tres" id="4_weapon"]
+[ext_resource type="Script" uid="uid://dv7usrlv1woki" path="res://Scripts/Combat/hurtbox_component.gd" id="5_hurtbox"]
 
 [sub_resource type="Animation" id="Animation_xqdl5"]
 length = 0.001
@@ -236,9 +237,27 @@ tracks/0/keys = {
 "values": [105, 106, 107, 108, 109, 110, 111, 112]
 }
 
+[sub_resource type="Animation" id="Animation_death"]
+resource_name = "death"
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [260, 261, 262, 263, 264, 265]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_gw3rj"]
 _data = {
 &"RESET": SubResource("Animation_xqdl5"),
+&"death": SubResource("Animation_death"),
 &"idle_down": SubResource("Animation_xxarj"),
 &"idle_left": SubResource("Animation_6upyo"),
 &"idle_right": SubResource("Animation_6k3cy"),
@@ -254,6 +273,9 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eo61r"]
+size = Vector2(14, 23)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
 size = Vector2(14, 23)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mxepk"]
@@ -402,6 +424,15 @@ libraries/ = SubResource("AnimationLibrary_gw3rj")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2110468575]
 position = Vector2(0, 2.5)
 shape = SubResource("RectangleShape2D_eo61r")
+
+[node name="HurtboxComponent" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 32
+script = ExtResource("5_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent"]
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_hurtbox")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=110107282]
 

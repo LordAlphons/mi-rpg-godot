@@ -11,6 +11,6 @@ description = "Arma de combate cuerpo a cuerpo."
 stackable = false
 max_stack = 1
 damage = 1
-knockback = 0.0
+knockback = 70.0
 cooldown = 0.3
 attack_scene = ExtResource("2_attack")
