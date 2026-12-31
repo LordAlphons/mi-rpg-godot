@@ -1,3 +1,4 @@
+class_name RecolectableItem
 extends Area2D
 
 @export var item_data: ItemData

@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://vk5qnkzrlasq" path="res://Resources/Items/potion_blue.tres" id="5_potion_blue"]
 [ext_resource type="PackedScene" path="res://Scenes/Core/game_camera.tscn" id="6_camera"]
 [ext_resource type="PackedScene" path="res://Scenes/Interactables/dialogue_npc.tscn" id="7_npc"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/enemy_base.tscn" id="8_enemy"]
 
 [node name="HousePlayer" type="Node2D" unique_id=458950686]
 
@@ -30,6 +31,11 @@ target = NodePath("../player")
 
 [node name="DialogueNPC" parent="." instance=ExtResource("7_npc")]
 position = Vector2(120, 165)
+
+[node name="Enemy" parent="." instance=ExtResource("8_enemy")]
+position = Vector2(170, 160)
+drop_item = ExtResource("5_heart")
+drop_value = 1
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=989680996]
 
