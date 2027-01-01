@@ -212,10 +212,10 @@ func validateInput():
 	moveDirection = playerInput.get_move_vector()
 	velocity = moveDirection * speed
 
-func animateMovement():
+func animateMovement(update_facing: bool = true):
 	# SIEMPRE usar la última dirección válida para los blend positions
 	# Si nos movemos, actualizar la última dirección (bloqueado durante el ataque)
-	if velocity.length() > 0 and not is_attacking:
+	if velocity.length() > 0 and not is_attacking and update_facing:
 		lastMoveDirection = moveDirection
 		update_direction()  # Actualizar dirección del hitbox solo cuando caminamos
 
@@ -284,7 +284,7 @@ func _physics_process(delta):
 	if _knockback_velocity.length_squared() > 0.01:
 		velocity = _knockback_velocity
 		_knockback_velocity = _knockback_velocity.move_toward(Vector2.ZERO, knockback_decay * delta)
-		animateMovement()
+		animateMovement(false)
 		move_and_slide()
 		return
 
