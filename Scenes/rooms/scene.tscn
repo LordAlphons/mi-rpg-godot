@@ -37,6 +37,7 @@ position = Vector2(120, 165)
 position = Vector2(170, 160)
 drop_item = ExtResource("5_heart")
 drop_value = 1
+respawn_time = 3.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=989680996]
 
