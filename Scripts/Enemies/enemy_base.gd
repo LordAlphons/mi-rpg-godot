@@ -39,11 +39,14 @@ const ATTACK_TRIGGER_MAX_DY: float = (
 @export var drop_item: ItemData
 @export var drop_value: int = 1
 @export_range(0.0, 1.0, 0.05) var drop_chance: float = 1.0
+@export var respawn_time: float = 0.0
+@export var drop_on_respawn: bool = false
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var hurtbox: HurtboxComponent = $HurtboxComponent
 @onready var hitbox: HitboxComponent = $HitboxComponent
 @onready var hitbox_shape: CollisionShape2D = $HitboxComponent/CollisionShape2D
+@onready var body_collision: CollisionShape2D = $CollisionShape2D
 
 var _current_health: int = 0
 var _spawn_position: Vector2 = Vector2.ZERO
@@ -53,6 +56,8 @@ var _attack_cooldown_timer: float = 0.0
 var _attack_active_timer: float = 0.0
 var _is_dead: bool = false
 var _flash_tween: Tween
+var _respawn_timer: float = 0.0
+var _death_count: int = 0
 
 
 func _ready() -> void:
@@ -68,6 +73,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if _is_dead:
+		_update_respawn(delta)
 		return
 
 	_update_timers(delta)
@@ -83,6 +89,14 @@ func _physics_process(delta: float) -> void:
 		_chase(target)
 	else:
 		_patrol()
+
+
+func _update_respawn(delta: float) -> void:
+	if respawn_time <= 0.0:
+		return
+	_respawn_timer = maxf(0.0, _respawn_timer - delta)
+	if _respawn_timer <= 0.0:
+		_respawn()
 
 
 func _update_timers(delta: float) -> void:
@@ -196,12 +210,49 @@ func _die() -> void:
 	_is_dead = true
 	velocity = Vector2.ZERO
 	_knockback_velocity = Vector2.ZERO
+	visible = false
+	if _flash_tween != null and _flash_tween.is_valid():
+		_flash_tween.kill()
+	_flash_tween = null
 	hitbox_shape.set_deferred("disabled", true)
 	hitbox.set_deferred("monitorable", false)
 	hurtbox.set_deferred("monitorable", false)
 	hurtbox.set_deferred("monitoring", false)
-	_drop_item()
-	queue_free()
+	body_collision.set_deferred("disabled", true)
+
+	if _death_count == 0 or drop_on_respawn:
+		_drop_item()
+	_death_count += 1
+
+	if respawn_time <= 0.0:
+		queue_free()
+		return
+	_respawn_timer = respawn_time
+
+
+func _respawn() -> void:
+	global_position = _spawn_position
+	velocity = Vector2.ZERO
+	_knockback_velocity = Vector2.ZERO
+	_current_health = max_health
+	_patrol_direction = 1.0
+	_attack_cooldown_timer = 0.0
+	_attack_active_timer = 0.0
+	_respawn_timer = 0.0
+	_is_dead = false
+
+	if _flash_tween != null and _flash_tween.is_valid():
+		_flash_tween.kill()
+	_flash_tween = null
+	if sprite != null:
+		sprite.modulate = BASE_TINT
+	visible = true
+
+	body_collision.set_deferred("disabled", false)
+	hurtbox.set_deferred("monitorable", true)
+	hurtbox.set_deferred("monitoring", true)
+	hitbox.set_deferred("monitorable", true)
+	hitbox_shape.set_deferred("disabled", true)
 
 
 func _drop_item() -> void:
